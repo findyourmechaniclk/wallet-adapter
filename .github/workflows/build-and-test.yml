@@ -11,6 +11,9 @@ jobs:
   build-and-test:
     name: Build & Test
     runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
     env:
       # Enables Turborepo remote caching.
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
